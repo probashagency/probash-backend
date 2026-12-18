@@ -1,38 +1,31 @@
-import express, {
-  type Application
-} from "express";
-import cors from "cors";
-import config from "./config";
 import cookieParser from "cookie-parser";
-// import authRouter from "./modules/auth/auth.route";
-// import globalErrorHandler from "./middleware/globalErrorHandler";
-// import eventRouter from "./modules/event/event.route";
-// import bookingRouter from "./modules/booking/booking.route";
+import cors from "cors";
+import express, { type Application } from "express";
+import config from "./config";
+import apiRouter from "./routes";
+import { globalErrorHandler, notFoundHandler } from "./shared/middlewares/globalErrorHandler";
 
 const app: Application = express();
-const corsOptions = {
-  origin: config.origins,
-  optionsSuccessStatus: 200,
-};
 
-app.use(cors(corsOptions));
-app.use(express.json());
+app.set("trust proxy", 1); // behind Vercel's proxy, so secure cookies work
+app.use(
+  cors({
+    origin: config.origins,
+    credentials: true, // lets the browser send the refresh-token cookie
+    optionsSuccessStatus: 200,
+  }),
+);
+app.use(express.json({ limit: "1mb" }));
 app.use(express.urlencoded({ extended: true }));
 app.use(cookieParser());
 
-app.get("/", (req, res) => {
-  res.send({ message: "Probash Server is Running" });
+app.get("/", (_req, res) => {
+  res.send({ success: true, message: "Probash Server is Running" });
 });
 
-// app.use("/api/v1/auth", authRouter);
-// app.use("/api/v1/events", eventRouter);
-// app.use("/api/v1/bookings", bookingRouter);
+app.use("/api/v1", apiRouter);
 
-// Unknown routes -> JSON 404
-app.use((req, res) => {
-  res.status(404).json({ success: false, message: "Route not found" });
-});
+app.use(notFoundHandler);
+app.use(globalErrorHandler);
 
-// app.use(globalErrorHandler);
-
-export default app
+export default app;
