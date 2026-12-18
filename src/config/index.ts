@@ -32,7 +32,6 @@ const env = parsed.data;
 
 const config = {
   port: env.PORT,
-  nodeEnv: env.NODE_ENV,
   isProduction: env.NODE_ENV === "production",
   databaseUrl: env.DATABASE_URL,
   origins: env.FRONTENDS.split(",").map((o) => o.trim()).filter(Boolean),
