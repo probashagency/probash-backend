@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { faqs } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListFaqQuery } from "./faq.schema";
+import type { ListFaqQuery } from "./faq.validation";
 
 type FaqInsert = typeof faqs.$inferInsert;
 

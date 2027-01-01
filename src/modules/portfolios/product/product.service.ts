@@ -3,7 +3,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { productRepository } from "./product.repository";
-import type { CreateProductInput, ListProductQuery, UpdateProductInput } from "./product.schema";
+import type { CreateProductInput, ListProductQuery, UpdateProductInput } from "./product.validation";
 
 export const productService = {
   async list(query: ListProductQuery) {

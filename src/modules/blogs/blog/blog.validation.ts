@@ -1,13 +1,13 @@
 import { z } from "zod";
 import { paginationQuerySchema } from "../../../shared/utils/pagination";
 import { atLeastOne, booleanQuery, shortText, slug, url } from "../../../shared/utils/validation";
-import { createSeoSchema, updateSeoSchema } from "../../services/seo/seo.schema";
+import { createSeoSchema, updateSeoSchema } from "../../services/seo/seo.validation";
 
 export const createBlogSchema = z.object({
   title: shortText,
   slug,
   content: z.string().trim().min(1),
-  thumbnails: url.min(1),
+  thumbnail: url.min(1),
   isActive: z.boolean().optional(),
   tags: z.array(shortText).nullish(),
   author: z.coerce.number().int().positive(),

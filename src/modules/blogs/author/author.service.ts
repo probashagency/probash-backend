@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { authorRepository } from "./author.repository";
-import type { CreateAuthorInput, ListAuthorQuery, UpdateAuthorInput } from "./author.schema";
+import type { CreateAuthorInput, ListAuthorQuery, UpdateAuthorInput } from "./author.validation";
 
 export const authorService = {
   async list(query: ListAuthorQuery) {

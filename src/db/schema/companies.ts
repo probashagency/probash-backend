@@ -8,12 +8,11 @@ import {
   uuid,
   varchar,
 } from "drizzle-orm/pg-core";
-import { isActive, timestamps, ts } from "./common";
+import { isActive, timestamps, ts } from "./utils";
 
 export const countries = pgTable("countries", {
   countryId: serial("country_id").primaryKey(),
   name: varchar("name", { length: 255 }).notNull().unique(),
-  ...timestamps,
 });
 
 export const companies = pgTable("companies", {
@@ -51,7 +50,6 @@ export const companyClients = pgTable(
     clientId: uuid("client_id")
       .notNull()
       .references(() => clients.clientId, { onUpdate: "cascade", onDelete: "cascade" }),
-    createdAt: ts("created_at").defaultNow().notNull(),
   },
   (t) => [primaryKey({ columns: [t.companyId, t.clientId] })],
 );

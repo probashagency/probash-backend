@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { intIdParam } from "../../../shared/utils/validation";
-import { createFaqSchema, listFaqQuerySchema, updateFaqSchema } from "./faq.schema";
+import { createFaqSchema, listFaqQuerySchema, updateFaqSchema } from "./faq.validation";
 import { faqService } from "./faq.service";
 
 export const faqController = {

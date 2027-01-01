@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { faqRepository } from "./faq.repository";
-import type { CreateFaqInput, ListFaqQuery, UpdateFaqInput } from "./faq.schema";
+import type { CreateFaqInput, ListFaqQuery, UpdateFaqInput } from "./faq.validation";
 
 export const faqService = {
   async list(query: ListFaqQuery) {

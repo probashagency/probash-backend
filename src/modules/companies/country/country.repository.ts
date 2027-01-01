@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { countries } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListCountryQuery } from "./country.schema";
+import type { ListCountryQuery } from "./country.validation";
 
 type CountryInsert = typeof countries.$inferInsert;
 

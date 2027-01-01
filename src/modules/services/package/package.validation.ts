@@ -7,11 +7,9 @@ const money = z.coerce.number().int().nonnegative();
 const packageBase = z
   .object({
     serviceId: z.uuid(),
-    company: z.uuid(),
     name: shortText,
     badge: optionalShortText,
     thumbnail: url.min(1),
-    newColumn: z.coerce.number().int(),
     minPrice: money,
     maxPrice: money.nullish(),
     currency: shortText,
@@ -34,7 +32,6 @@ export const updatePackageSchema = atLeastOne(packageBase.partial()).refine(chec
 
 export const listPackageQuerySchema = paginationQuerySchema.extend({
   serviceId: z.uuid().optional(),
-  company: z.uuid().optional(),
 });
 
 export type CreatePackageInput = z.infer<typeof createPackageSchema>;

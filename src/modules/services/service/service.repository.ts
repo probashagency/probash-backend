@@ -8,7 +8,7 @@ import {
   services,
 } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListServiceQuery } from "./service.schema";
+import type { ListServiceQuery } from "./service.validation";
 
 type ServiceInsert = typeof services.$inferInsert;
 type SeoInsert = typeof seoMetadata.$inferInsert;

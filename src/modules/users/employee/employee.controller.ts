@@ -5,7 +5,7 @@ import {
   createEmployeeSchema,
   listEmployeeQuerySchema,
   updateEmployeeSchema,
-} from "./employee.schema";
+} from "./employee.validation";
 import { employeeService } from "./employee.service";
 
 export const employeeController = {

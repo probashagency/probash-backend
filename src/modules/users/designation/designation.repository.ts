@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { designations } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListDesignationQuery } from "./designation.schema";
+import type { ListDesignationQuery } from "./designation.validation";
 
 type DesignationInsert = typeof designations.$inferInsert;
 

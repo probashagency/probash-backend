@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { intIdParam } from "../../../shared/utils/validation";
-import { createDesignationSchema, listDesignationQuerySchema, updateDesignationSchema } from "./designation.schema";
+import { createDesignationSchema, listDesignationQuerySchema, updateDesignationSchema } from "./designation.validation";
 import { designationService } from "./designation.service";
 
 export const designationController = {

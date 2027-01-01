@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { packages } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListPackageQuery } from "./package.schema";
+import type { ListPackageQuery } from "./package.validation";
 
 type PackageInsert = typeof packages.$inferInsert;
 
@@ -10,7 +10,6 @@ const buildWhere = (query: ListPackageQuery) => {
   const filters: SQL[] = [];
   if (query.search) filters.push(ilike(packages.name, `%${query.search}%`));
   if (query.serviceId !== undefined) filters.push(eq(packages.serviceId, query.serviceId));
-  if (query.company !== undefined) filters.push(eq(packages.company, query.company));
   return and(...filters);
 };
 

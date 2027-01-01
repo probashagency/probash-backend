@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { uuidParam } from "../../../shared/utils/validation";
-import { createClientSchema, listClientQuerySchema, updateClientSchema } from "./client.schema";
+import { createClientSchema, listClientQuerySchema, updateClientSchema } from "./client.validation";
 import { clientService } from "./client.service";
 
 export const clientController = {

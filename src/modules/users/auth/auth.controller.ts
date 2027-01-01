@@ -1,7 +1,7 @@
 import type { CookieOptions, Request, Response } from "express";
 import config from "../../../config";
 import { sendResponse } from "../../../shared/utils/sendResponse";
-import { changePasswordSchema, loginSchema } from "./auth.schema";
+import { changePasswordSchema, loginSchema } from "./auth.validation";
 import { authService } from "./auth.service";
 
 const REFRESH_COOKIE = "refreshToken";

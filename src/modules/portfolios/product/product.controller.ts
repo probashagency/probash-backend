@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { intIdParam } from "../../../shared/utils/validation";
-import { createProductSchema, listProductQuerySchema, updateProductSchema } from "./product.schema";
+import { createProductSchema, listProductQuerySchema, updateProductSchema } from "./product.validation";
 import { productService } from "./product.service";
 
 export const productController = {

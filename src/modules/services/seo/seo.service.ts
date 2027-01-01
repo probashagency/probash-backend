@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { seoRepository } from "./seo.repository";
-import type { CreateSeoInput, ListSeoQuery, UpdateSeoInput } from "./seo.schema";
+import type { CreateSeoInput, ListSeoQuery, UpdateSeoInput } from "./seo.validation";
 
 export const seoService = {
   async list(query: ListSeoQuery) {

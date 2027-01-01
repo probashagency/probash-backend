@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { industryRepository } from "./industry.repository";
-import type { CreateIndustryInput, ListIndustryQuery, UpdateIndustryInput } from "./industry.schema";
+import type { CreateIndustryInput, ListIndustryQuery, UpdateIndustryInput } from "./industry.validation";
 
 export const industryService = {
   async list(query: ListIndustryQuery) {

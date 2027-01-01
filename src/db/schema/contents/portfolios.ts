@@ -1,13 +1,12 @@
 import { integer, pgTable, primaryKey, serial, uuid, varchar } from "drizzle-orm/pg-core";
-import { timestamps, ts } from "./common";
-import { companies } from "./companies";
-import { services } from "./services";
+import { timestamps, ts } from "../utils";
+import { companies } from "../companies";
+import { services } from "./services/services";
 
 export const industries = pgTable("industries", {
   industryId: serial("industries_id").primaryKey(),
   name: varchar("name", { length: 255 }).notNull().unique(),
   icon: varchar("icon", { length: 255 }).notNull(),
-  ...timestamps,
 });
 
 export const portfolios = pgTable("portfolios", {
@@ -45,8 +44,7 @@ export const productCompanies = pgTable(
       .references(() => products.productId, { onUpdate: "cascade", onDelete: "cascade" }),
     companyId: uuid("company_id")
       .notNull()
-      .references(() => companies.companyId, { onUpdate: "cascade", onDelete: "cascade" }),
-    createdAt: ts("created_at").defaultNow().notNull(),
+      .references(() => companies.companyId, { onUpdate: "cascade", onDelete: "cascade" })
   },
   (t) => [primaryKey({ columns: [t.productId, t.companyId] })],
 );

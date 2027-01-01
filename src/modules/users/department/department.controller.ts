@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { intIdParam } from "../../../shared/utils/validation";
-import { createDepartmentSchema, listDepartmentQuerySchema, updateDepartmentSchema } from "./department.schema";
+import { createDepartmentSchema, listDepartmentQuerySchema, updateDepartmentSchema } from "./department.validation";
 import { departmentService } from "./department.service";
 
 export const departmentController = {

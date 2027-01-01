@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { industries } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListIndustryQuery } from "./industry.schema";
+import type { ListIndustryQuery } from "./industry.validation";
 
 type IndustryInsert = typeof industries.$inferInsert;
 

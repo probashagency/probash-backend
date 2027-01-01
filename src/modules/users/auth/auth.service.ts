@@ -7,7 +7,7 @@ import {
 } from "../../../shared/utils/jwt";
 import { comparePassword, hashPassword } from "../../../shared/utils/password";
 import { authRepository, type UserWithRole } from "./auth.repository";
-import type { ChangePasswordInput, LoginInput } from "./auth.schema";
+import type { ChangePasswordInput, LoginInput } from "./auth.validation";
 
 const toPublicUser = ({ password: _password, ...user }: UserWithRole) => user;
 

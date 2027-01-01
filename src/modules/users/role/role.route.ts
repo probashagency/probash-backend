@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { ADMINS, ROLES } from "../../../shared/constants/roles";
-import { authenticate, authorize } from "../../../shared/middlewares/auth";
+import { authenticate, authorize } from "../../../middlewares/auth";
 import { roleController } from "./role.controller";
 
 const router = Router();

@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { departmentRepository } from "./department.repository";
-import type { CreateDepartmentInput, ListDepartmentQuery, UpdateDepartmentInput } from "./department.schema";
+import type { CreateDepartmentInput, ListDepartmentQuery, UpdateDepartmentInput } from "./department.validation";
 
 export const departmentService = {
   async list(query: ListDepartmentQuery) {

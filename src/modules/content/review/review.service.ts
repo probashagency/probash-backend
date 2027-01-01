@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { reviewRepository } from "./review.repository";
-import type { CreateReviewInput, ListReviewQuery, UpdateReviewInput } from "./review.schema";
+import type { CreateReviewInput, ListReviewQuery, UpdateReviewInput } from "./review.validation";
 
 export const reviewService = {
   async list(query: ListReviewQuery, canSeeAll = false) {

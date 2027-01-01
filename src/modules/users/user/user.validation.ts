@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { paginationQuerySchema } from "../../../shared/utils/pagination";
 import { atLeastOne, booleanQuery, shortText } from "../../../shared/utils/validation";
-import { passwordRule } from "../auth/auth.schema";
+import { passwordRule } from "../auth/auth.validation";
 
 export const createUserSchema = z.object({
   email: z.email().trim().toLowerCase().max(255),

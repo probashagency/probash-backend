@@ -6,7 +6,7 @@ import {
   listUserQuerySchema,
   resetUserPasswordSchema,
   updateUserSchema,
-} from "./user.schema";
+} from "./user.validation";
 import { userService } from "./user.service";
 
 export const userController = {

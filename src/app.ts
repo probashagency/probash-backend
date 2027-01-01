@@ -3,7 +3,7 @@ import cors from "cors";
 import express, { type Application } from "express";
 import config from "./config";
 import apiRouter from "./routes";
-import { globalErrorHandler, notFoundHandler } from "./shared/middlewares/globalErrorHandler";
+import { globalErrorHandler, notFoundHandler } from "./middlewares/globalErrorHandler";
 
 const app: Application = express();
 

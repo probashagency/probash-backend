@@ -1,7 +1,7 @@
 import type { NextFunction, Request, Response } from "express";
-import { STAFF } from "../constants/roles";
-import { AppError } from "../errors/AppError";
-import { verifyAccessToken } from "../utils/jwt";
+import { STAFF } from "../shared/constants/roles";
+import { AppError } from "../shared/errors/AppError";
+import { verifyAccessToken } from "../shared/utils/jwt";
 
 const readToken = (req: Request) => {
   const header = req.headers.authorization;

@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
-import { isStaff } from "../../../shared/middlewares/auth";
+import { isStaff } from "../../../middlewares/auth";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { intIdParam } from "../../../shared/utils/validation";
-import { createCategorySchema, listCategoryQuerySchema, updateCategorySchema } from "./category.schema";
+import { createCategorySchema, listCategoryQuerySchema, updateCategorySchema } from "./category.validation";
 import { categoryService } from "./category.service";
 
 export const categoryController = {

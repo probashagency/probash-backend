@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { employeeRepository } from "./employee.repository";
-import type { CreateEmployeeInput, ListEmployeeQuery, UpdateEmployeeInput } from "./employee.schema";
+import type { CreateEmployeeInput, ListEmployeeQuery, UpdateEmployeeInput } from "./employee.validation";
 
 export const employeeService = {
   async list(query: ListEmployeeQuery) {

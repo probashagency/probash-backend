@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { portfolioRepository } from "./portfolio.repository";
-import type { CreatePortfolioInput, ListPortfolioQuery, UpdatePortfolioInput } from "./portfolio.schema";
+import type { CreatePortfolioInput, ListPortfolioQuery, UpdatePortfolioInput } from "./portfolio.validation";
 
 export const portfolioService = {
   async list(query: ListPortfolioQuery) {

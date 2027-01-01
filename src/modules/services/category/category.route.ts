@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { STAFF } from "../../../shared/constants/roles";
-import { authenticate, authorize, optionalAuth } from "../../../shared/middlewares/auth";
+import { authenticate, authorize, optionalAuth } from "../../../middlewares/auth";
 import { categoryController } from "./category.controller";
 
 const router = Router();

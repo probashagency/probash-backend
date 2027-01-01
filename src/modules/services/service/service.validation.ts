@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { paginationQuerySchema } from "../../../shared/utils/pagination";
 import { atLeastOne, booleanQuery, jsonValue, phoneNumber, shortText, slug, url } from "../../../shared/utils/validation";
-import { createSeoSchema } from "../seo/seo.schema";
+import { createSeoSchema } from "../seo/seo.validation";
 
 export const createServiceSchema = z.object({
   name: shortText,

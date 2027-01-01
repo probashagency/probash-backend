@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { designationRepository } from "./designation.repository";
-import type { CreateDesignationInput, ListDesignationQuery, UpdateDesignationInput } from "./designation.schema";
+import type { CreateDesignationInput, ListDesignationQuery, UpdateDesignationInput } from "./designation.validation";
 
 export const designationService = {
   async list(query: ListDesignationQuery) {

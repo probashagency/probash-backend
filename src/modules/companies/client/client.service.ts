@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { clientRepository } from "./client.repository";
-import type { CreateClientInput, ListClientQuery, UpdateClientInput } from "./client.schema";
+import type { CreateClientInput, ListClientQuery, UpdateClientInput } from "./client.validation";
 
 export const clientService = {
   async list(query: ListClientQuery) {

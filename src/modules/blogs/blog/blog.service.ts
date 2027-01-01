@@ -3,7 +3,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { blogRepository } from "./blog.repository";
-import type { CreateBlogInput, ListBlogQuery, UpdateBlogInput } from "./blog.schema";
+import type { CreateBlogInput, ListBlogQuery, UpdateBlogInput } from "./blog.validation";
 
 const assertSlugFree = async (slug: string, exceptBlogId?: string) => {
   if (await blogRepository.slugTaken(slug, exceptBlogId)) {

@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { intIdParam } from "../../../shared/utils/validation";
-import { createCountrySchema, listCountryQuerySchema, updateCountrySchema } from "./country.schema";
+import { createCountrySchema, listCountryQuerySchema, updateCountrySchema } from "./country.validation";
 import { countryService } from "./country.service";
 
 export const countryController = {

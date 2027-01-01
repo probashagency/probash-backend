@@ -1,8 +1,8 @@
 import type { Request, Response } from "express";
-import { isStaff } from "../../../shared/middlewares/auth";
+import { isStaff } from "../../../middlewares/auth";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { stringIdParam } from "../../../shared/utils/validation";
-import { createReviewSchema, listReviewQuerySchema, updateReviewSchema } from "./review.schema";
+import { createReviewSchema, listReviewQuerySchema, updateReviewSchema } from "./review.validation";
 import { reviewService } from "./review.service";
 
 export const reviewController = {

@@ -1,8 +1,8 @@
 import type { ErrorRequestHandler, RequestHandler } from "express";
 import jwt from "jsonwebtoken";
 import { ZodError } from "zod";
-import config from "../../config";
-import { AppError } from "../errors/AppError";
+import config from "../config";
+import { AppError } from "../shared/errors/AppError";
 
 type PgError = { code?: string; detail?: string; constraint?: string };
 

@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { intIdParam } from "../../../shared/utils/validation";
-import { createPortfolioSchema, listPortfolioQuerySchema, updatePortfolioSchema } from "./portfolio.schema";
+import { createPortfolioSchema, listPortfolioQuerySchema, updatePortfolioSchema } from "./portfolio.validation";
 import { portfolioService } from "./portfolio.service";
 
 export const portfolioController = {

@@ -3,7 +3,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { companyRepository } from "./company.repository";
-import type { CreateCompanyInput, ListCompanyQuery, UpdateCompanyInput } from "./company.schema";
+import type { CreateCompanyInput, ListCompanyQuery, UpdateCompanyInput } from "./company.validation";
 
 export const companyService = {
   async list(query: ListCompanyQuery, canSeeAll = false) {

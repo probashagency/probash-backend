@@ -6,7 +6,7 @@ import { hashPassword } from "../../../shared/utils/password";
 import { compact } from "../../../shared/utils/validation";
 import { roleRepository } from "../role/role.repository";
 import { userRepository } from "./user.repository";
-import type { CreateUserInput, ListUserQuery, UpdateUserInput } from "./user.schema";
+import type { CreateUserInput, ListUserQuery, UpdateUserInput } from "./user.validation";
 
 /** Checks the role exists, and that only a super admin hands out the super admin role. */
 const assertCanAssignRole = async (roleId: number, actor: JwtPayload) => {

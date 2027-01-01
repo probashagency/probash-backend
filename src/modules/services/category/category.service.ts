@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { categoryRepository } from "./category.repository";
-import type { CreateCategoryInput, ListCategoryQuery, UpdateCategoryInput } from "./category.schema";
+import type { CreateCategoryInput, ListCategoryQuery, UpdateCategoryInput } from "./category.validation";
 
 export const categoryService = {
   async list(query: ListCategoryQuery, canSeeAll = false) {

@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db, type DbClient } from "../../../db";
 import { productCompanies, products } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListProductQuery } from "./product.schema";
+import type { ListProductQuery } from "./product.validation";
 
 type ProductInsert = typeof products.$inferInsert;
 

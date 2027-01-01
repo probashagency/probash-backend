@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { roles } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListRolesQuery } from "./role.schema";
+import type { ListRolesQuery } from "./role.validation";
 
 type RoleInsert = typeof roles.$inferInsert;
 

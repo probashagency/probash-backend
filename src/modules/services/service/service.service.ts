@@ -8,7 +8,7 @@ import type {
   ListServiceQuery,
   UpdateServiceInput,
   UpsertServiceDetailsInput,
-} from "./service.schema";
+} from "./service.validation";
 
 const assertSlugFree = async (slug: string, exceptServiceId?: string) => {
   if (await serviceRepository.slugTaken(slug, exceptServiceId)) {

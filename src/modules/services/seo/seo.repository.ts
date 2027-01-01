@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, or, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { seoMetadata } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListSeoQuery } from "./seo.schema";
+import type { ListSeoQuery } from "./seo.validation";
 
 type SeoInsert = typeof seoMetadata.$inferInsert;
 

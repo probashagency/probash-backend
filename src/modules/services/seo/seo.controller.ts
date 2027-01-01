@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { uuidParam } from "../../../shared/utils/validation";
-import { createSeoSchema, listSeoQuerySchema, updateSeoSchema, seoLookupParam } from "./seo.schema";
+import { createSeoSchema, listSeoQuerySchema, updateSeoSchema, seoLookupParam } from "./seo.validation";
 import { seoService } from "./seo.service";
 
 export const seoController = {

@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { intIdParam } from "../../../shared/utils/validation";
-import { createAuthorSchema, listAuthorQuerySchema, updateAuthorSchema } from "./author.schema";
+import { createAuthorSchema, listAuthorQuerySchema, updateAuthorSchema } from "./author.validation";
 import { authorService } from "./author.service";
 
 export const authorController = {

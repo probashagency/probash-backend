@@ -2,7 +2,7 @@ import { and, asc, desc, eq, gte, ilike, or, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { reviews } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListReviewQuery } from "./review.schema";
+import type { ListReviewQuery } from "./review.validation";
 
 type ReviewInsert = typeof reviews.$inferInsert;
 

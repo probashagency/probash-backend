@@ -11,7 +11,7 @@ import { db, pool } from "../db";
 import { roles, users } from "../db/schema";
 import { ROLES } from "../shared/constants/roles";
 import { hashPassword } from "../shared/utils/password";
-import { passwordRule } from "../modules/users/auth/auth.schema";
+import { passwordRule } from "../modules/users/auth/auth.validation";
 
 const DEFAULT_ROLES = [
   { name: ROLES.SUPER_ADMIN, description: "Full access, including roles" },

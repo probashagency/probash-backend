@@ -1,7 +1,7 @@
 import type { Request, Response } from "express";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { intIdParam } from "../../../shared/utils/validation";
-import { createRoleSchema, listRolesQuerySchema, updateRoleSchema } from "./role.schema";
+import { createRoleSchema, listRolesQuerySchema, updateRoleSchema } from "./role.validation";
 import { roleService } from "./role.service";
 
 export const roleController = {

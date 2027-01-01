@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { serviceCategories } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListCategoryQuery } from "./category.schema";
+import type { ListCategoryQuery } from "./category.validation";
 
 type CategoryInsert = typeof serviceCategories.$inferInsert;
 
@@ -21,7 +21,7 @@ export const categoryRepository = {
         .select()
         .from(serviceCategories)
         .where(where)
-        .orderBy(query.sortOrder === "asc" ? asc(serviceCategories.createdAt) : desc(serviceCategories.createdAt))
+        .orderBy(query.sortOrder === "asc" ? asc(serviceCategories.serviceCategoryId) : desc(serviceCategories.serviceCategoryId))
         .limit(query.limit)
         .offset(getOffset(query)),
       db.$count(serviceCategories, where),

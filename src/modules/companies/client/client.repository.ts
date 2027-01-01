@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, or, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { clients } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListClientQuery } from "./client.schema";
+import type { ListClientQuery } from "./client.validation";
 
 type ClientInsert = typeof clients.$inferInsert;
 

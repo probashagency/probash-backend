@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { countryRepository } from "./country.repository";
-import type { CreateCountryInput, ListCountryQuery, UpdateCountryInput } from "./country.schema";
+import type { CreateCountryInput, ListCountryQuery, UpdateCountryInput } from "./country.validation";
 
 export const countryService = {
   async list(query: ListCountryQuery) {

@@ -1,16 +1,19 @@
 import { relations } from "drizzle-orm";
 import { clients, companies, companyClients, countries } from "./companies";
-import { authors, blogServices, blogs, faqs } from "./content";
-import { industries, portfolios, productCompanies, products } from "./portfolios";
-import {
-  packages,
-  seoMetadata,
-  serviceCategories,
-  serviceDepartments,
-  serviceDetails,
-  services,
-} from "./services";
-import { departments, designations, employees, roles, users } from "./users";
+import { authors } from "./contents/articles/author";
+import { blogServices, blogs } from "./contents/articles/blog";
+import { faqs } from "./contents/faq";
+import { industries, portfolios, productCompanies, products } from "./contents/portfolios";
+import { seoMetadata } from "./contents/seo";
+import { packages } from "./contents/services/packages";
+import { serviceCategories } from "./contents/services/service-category";
+import { serviceDetails } from "./contents/services/service-details";
+import { serviceDepartments, services } from "./contents/services/services";
+import { departments } from "./user/department";
+import { designations } from "./user/designation";
+import { employees } from "./user/employee";
+import { roles } from "./user/roles";
+import { users } from "./user/users";
 
 // ---------- users & organisation ----------
 export const rolesRelations = relations(roles, ({ many }) => ({
@@ -57,7 +60,6 @@ export const companiesRelations = relations(companies, ({ one, many }) => ({
   country: one(countries, { fields: [companies.country], references: [countries.countryId] }),
   clients: many(companyClients),
   portfolios: many(portfolios),
-  packages: many(packages),
   products: many(productCompanies),
 }));
 
@@ -108,7 +110,6 @@ export const serviceDetailsRelations = relations(serviceDetails, ({ one }) => ({
 
 export const packagesRelations = relations(packages, ({ one }) => ({
   service: one(services, { fields: [packages.serviceId], references: [services.serviceId] }),
-  company: one(companies, { fields: [packages.company], references: [companies.companyId] }),
 }));
 
 // ---------- portfolio & products ----------

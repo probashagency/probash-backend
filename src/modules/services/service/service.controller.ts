@@ -1,5 +1,5 @@
 import type { Request, Response } from "express";
-import { isStaff } from "../../../shared/middlewares/auth";
+import { isStaff } from "../../../middlewares/auth";
 import { sendResponse } from "../../../shared/utils/sendResponse";
 import { uuidParam } from "../../../shared/utils/validation";
 import {
@@ -8,7 +8,7 @@ import {
   slugParam,
   updateServiceSchema,
   upsertServiceDetailsSchema,
-} from "./service.schema";
+} from "./service.validation";
 import { serviceService } from "./service.service";
 
 export const serviceController = {

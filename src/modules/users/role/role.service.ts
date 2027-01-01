@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { roleRepository } from "./role.repository";
-import type { CreateRoleInput, ListRolesQuery, UpdateRoleInput } from "./role.schema";
+import type { CreateRoleInput, ListRolesQuery, UpdateRoleInput } from "./role.validation";
 
 export const roleService = {
   async list(query: ListRolesQuery) {

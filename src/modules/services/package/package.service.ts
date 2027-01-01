@@ -2,7 +2,7 @@ import { AppError } from "../../../shared/errors/AppError";
 import { buildMeta } from "../../../shared/utils/pagination";
 import { compact } from "../../../shared/utils/validation";
 import { packageRepository } from "./package.repository";
-import type { CreatePackageInput, ListPackageQuery, UpdatePackageInput } from "./package.schema";
+import type { CreatePackageInput, ListPackageQuery, UpdatePackageInput } from "./package.validation";
 
 export const packageService = {
   async list(query: ListPackageQuery) {

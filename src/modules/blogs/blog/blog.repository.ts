@@ -2,7 +2,7 @@ import { and, arrayContains, asc, desc, eq, exists, ilike, type SQL } from "driz
 import { db, type DbClient } from "../../../db";
 import { authors, blogServices, blogs, seoMetadata } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListBlogQuery } from "./blog.schema";
+import type { ListBlogQuery } from "./blog.validation";
 
 type BlogInsert = typeof blogs.$inferInsert;
 type SeoInsert = typeof seoMetadata.$inferInsert;
@@ -36,7 +36,7 @@ export const blogRepository = {
           blogId: blogs.blogId,
           title: blogs.title,
           slug: blogs.slug,
-          thumbnails: blogs.thumbnails,
+          thumbnail: blogs.thumbnail,
           isActive: blogs.isActive,
           tags: blogs.tags,
           createdAt: blogs.createdAt,

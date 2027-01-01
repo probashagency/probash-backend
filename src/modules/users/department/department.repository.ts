@@ -2,7 +2,7 @@ import { and, asc, desc, eq, ilike, type SQL } from "drizzle-orm";
 import { db } from "../../../db";
 import { departments } from "../../../db/schema";
 import { getOffset } from "../../../shared/utils/pagination";
-import type { ListDepartmentQuery } from "./department.schema";
+import type { ListDepartmentQuery } from "./department.validation";
 
 type DepartmentInsert = typeof departments.$inferInsert;
 
