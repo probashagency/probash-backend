@@ -31,7 +31,6 @@ const packageBase = z.object(
     serviceId: uuid("Service"),
     name: shortText("Name"),
     badge: optionalShortText("Badge"),
-    thumbnail: url("Thumbnail"),
     minPrice: bigInteger("Minimum price"),
     maxPrice: bigInteger("Maximum price").nullish(),
     currency: shortText("Currency"),

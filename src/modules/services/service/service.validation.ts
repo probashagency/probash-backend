@@ -112,6 +112,7 @@ export const upsertServiceDetailsSchema = z.object(
       objectError("Why choose section"),
     ),
     portfolio: z.object(heading("Portfolio"), objectError("Portfolio section")),
+    team: z.object(heading("Team"), objectError("Team section")),
     faqs: z.object(heading("FAQs"), objectError("FAQs section")),
   },
   objectError(),

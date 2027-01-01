@@ -12,7 +12,6 @@ export const packages = pgTable("packages", {
     .references(() => services.serviceId, { onUpdate: "cascade", onDelete: "cascade" }),
   badge: varchar("badge", { length: 255 }),
   name: varchar("name", { length: 255 }).notNull(),
-  thumbnail: varchar("thumbnail", { length: 255 }).notNull(),
   minPrice: bigint("min_price", { mode: "number" }).notNull(),
   maxPrice: bigint("max_price", { mode: "number" }),
   currency: varchar("currency", { length: 255 }).notNull(),

@@ -24,6 +24,7 @@ export type ServiceComparison = Heading & { table: string };
 export type ServiceWorkingProcess = Heading & { steps: Card[] };
 export type ServiceWhyChoose = Heading & { img_url: string; points: Card[] };
 export type ServicePortfolioSection = Heading;
+export type ServiceTeamSection = Heading;
 export type ServiceFaqsSection = Heading;
 
 export const serviceDetails = pgTable("service_details", {
@@ -43,6 +44,7 @@ export const serviceDetails = pgTable("service_details", {
   workingProcess: jsonb("working_process").$type<ServiceWorkingProcess>().notNull(),
   whyChoose: jsonb("why_choose").$type<ServiceWhyChoose>().notNull(),
   portfolio: jsonb("portfolio").$type<ServicePortfolioSection>().notNull(),
+  team: jsonb("team").$type<ServiceTeamSection>().notNull(),
   faqs: jsonb("faqs").$type<ServiceFaqsSection>().notNull(),
   ...timestamps,
 });
