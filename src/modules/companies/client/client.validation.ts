@@ -1,20 +1,32 @@
 import { z } from "zod";
 import { paginationQuerySchema } from "../../../shared/utils/pagination";
-import { atLeastOne, booleanQuery, phoneNumber, shortText } from "../../../shared/utils/validation";
+import {
+  booleanQuery,
+  email,
+  isActive,
+  objectError,
+  optionalLongText,
+  phoneNumber,
+  shortText,
+  updateSchemaOf,
+} from "../../../shared/utils/validation";
 
-export const createClientSchema = z.object({
-  name: shortText,
-  description: z.string().trim().nullish(),
-  isActive: z.boolean().optional(),
-  phone: phoneNumber.nullish(),
-  email: z.email().trim().toLowerCase().max(255).nullish(),
-  whatsapp: phoneNumber.nullish(),
-});
+export const createClientSchema = z.object(
+  {
+    name: shortText("Name"),
+    description: optionalLongText("Description"),
+    isActive,
+    phone: phoneNumber().nullish(),
+    email: email().nullish(),
+    whatsapp: phoneNumber("WhatsApp number").nullish(),
+  },
+  objectError(),
+);
 
-export const updateClientSchema = atLeastOne(createClientSchema.partial());
+export const updateClientSchema = updateSchemaOf(createClientSchema);
 
 export const listClientQuerySchema = paginationQuerySchema.extend({
-  isActive: booleanQuery.optional(),
+  isActive: booleanQuery("isActive").optional(),
 });
 
 export type CreateClientInput = z.infer<typeof createClientSchema>;

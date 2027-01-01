@@ -1,11 +1,10 @@
 import type { Request, Response } from "express";
 import { isStaff } from "../../../middlewares/auth";
 import { sendResponse } from "../../../shared/utils/sendResponse";
-import { uuidParam } from "../../../shared/utils/validation";
+import { slugParam, uuidParam } from "../../../shared/utils/validation";
 import {
   createServiceSchema,
   listServiceQuerySchema,
-  slugParam,
   updateServiceSchema,
   upsertServiceDetailsSchema,
 } from "./service.validation";

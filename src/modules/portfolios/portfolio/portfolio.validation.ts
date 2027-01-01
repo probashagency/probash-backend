@@ -1,21 +1,24 @@
 import { z } from "zod";
 import { paginationQuerySchema } from "../../../shared/utils/pagination";
-import { atLeastOne, shortText, url } from "../../../shared/utils/validation";
+import { intId, objectError, shortText, updateSchemaOf, url, uuid } from "../../../shared/utils/validation";
 
-export const createPortfolioSchema = z.object({
-  name: shortText,
-  company: z.uuid(),
-  thumbnail: url.min(1),
-  serviceId: z.uuid(),
-  industryId: z.coerce.number().int().positive(),
-});
+export const createPortfolioSchema = z.object(
+  {
+    name: shortText("Name"),
+    company: uuid("Company"),
+    thumbnail: url("Thumbnail"),
+    serviceId: uuid("Service"),
+    industryId: intId("Industry"),
+  },
+  objectError(),
+);
 
-export const updatePortfolioSchema = atLeastOne(createPortfolioSchema.partial());
+export const updatePortfolioSchema = updateSchemaOf(createPortfolioSchema);
 
 export const listPortfolioQuerySchema = paginationQuerySchema.extend({
-  company: z.uuid().optional(),
-  serviceId: z.uuid().optional(),
-  industryId: z.coerce.number().int().positive().optional(),
+  company: uuid("company").optional(),
+  serviceId: uuid("serviceId").optional(),
+  industryId: intId("industryId").optional(),
 });
 
 export type CreatePortfolioInput = z.infer<typeof createPortfolioSchema>;

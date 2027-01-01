@@ -24,9 +24,8 @@ export const services = pgTable("services", {
   }),
   isActive: isActive(),
   tagline: varchar("tagline", { length: 255 }),
-  icon: varchar("icon", { length: 255 }),
+  icon: text("icon"),
   whatsapp: bigint("whatsapp", { mode: "number" }),
-  logo: varchar("logo", { length: 255 }).notNull(),
   ...timestamps,
 });
 

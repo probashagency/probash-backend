@@ -1,29 +1,45 @@
 import { z } from "zod";
 import { paginationQuerySchema } from "../../../shared/utils/pagination";
-import { atLeastOne, booleanQuery, phoneNumber, url } from "../../../shared/utils/validation";
+import {
+  bigInteger,
+  booleanQuery,
+  date,
+  integer,
+  intId,
+  isActive,
+  longText,
+  objectError,
+  optionalUrl,
+  phoneNumber,
+  updateSchemaOf,
+  uuid,
+} from "../../../shared/utils/validation";
 
-export const createEmployeeSchema = z.object({
-  /** user_id of an existing user; each user can have one employee profile */
-  user: z.uuid(),
-  phone: phoneNumber,
-  image: url.nullish(),
-  gender: z.enum(["male", "female", "others"]).nullish(),
-  dateOfBirth: z.coerce.date().nullish(),
-  address: z.string().trim().min(1),
-  nid: z.coerce.number().int().positive().max(Number.MAX_SAFE_INTEGER),
-  isActive: z.boolean().optional(),
-  joiningDate: z.coerce.date(),
-  designation: z.coerce.number().int().positive().nullish(),
-  department: z.coerce.number().int().positive().nullish(),
-  salary: z.coerce.number().int().nonnegative(),
-});
+export const createEmployeeSchema = z.object(
+  {
+    /** user_id of an existing user; each user can have one employee profile */
+    user: uuid("User"),
+    phone: phoneNumber(),
+    image: optionalUrl("Image"),
+    gender: z.enum(["male", "female", "others"], { error: "Gender must be male, female or others" }).nullish(),
+    dateOfBirth: date("Date of birth").nullish(),
+    address: longText("Address"),
+    nid: bigInteger("NID", { min: 1 }),
+    isActive,
+    joiningDate: date("Joining date"),
+    designation: intId("Designation").nullish(),
+    department: intId("Department").nullish(),
+    salary: integer("Salary"),
+  },
+  objectError(),
+);
 
-export const updateEmployeeSchema = atLeastOne(createEmployeeSchema.omit({ user: true }).partial());
+export const updateEmployeeSchema = updateSchemaOf(createEmployeeSchema.omit({ user: true }));
 
 export const listEmployeeQuerySchema = paginationQuerySchema.extend({
-  department: z.coerce.number().int().positive().optional(),
-  designation: z.coerce.number().int().positive().optional(),
-  isActive: booleanQuery.optional(),
+  department: intId("department").optional(),
+  designation: intId("designation").optional(),
+  isActive: booleanQuery("isActive").optional(),
 });
 
 export type CreateEmployeeInput = z.infer<typeof createEmployeeSchema>;

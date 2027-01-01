@@ -1,22 +1,32 @@
 import { z } from "zod";
-import { paginationQuerySchema } from "../../../shared/utils/pagination";
-import { atLeastOne, optionalShortText, shortText } from "../../../shared/utils/validation";
+import { limitQuery, paginationQuerySchema, sortOrderQuery } from "../../../shared/utils/pagination";
+import {
+  longText,
+  objectError,
+  optionalShortText,
+  shortText,
+  updateSchemaOf,
+  uuid,
+} from "../../../shared/utils/validation";
 
-export const createFaqSchema = z.object({
-  question: shortText,
-  answer: z.string().trim().min(1),
-  category: optionalShortText,
-  /** service_id this FAQ belongs to; null for general FAQs */
-  relatedTo: z.uuid().nullish(),
-});
+export const createFaqSchema = z.object(
+  {
+    question: shortText("Question"),
+    answer: longText("Answer"),
+    category: optionalShortText("Category"),
+    /** service_id this FAQ belongs to; null for general FAQs */
+    relatedTo: uuid("Related service").nullish(),
+  },
+  objectError(),
+);
 
-export const updateFaqSchema = atLeastOne(createFaqSchema.partial());
+export const updateFaqSchema = updateSchemaOf(createFaqSchema);
 
 export const listFaqQuerySchema = paginationQuerySchema.extend({
-  category: z.string().trim().min(1).optional(),
-  relatedTo: z.uuid().optional(),
-  limit: z.coerce.number().int().min(1).max(100).default(50),
-  sortOrder: z.enum(["asc", "desc"]).default("asc"),
+  category: longText("category").optional(),
+  relatedTo: uuid("relatedTo").optional(),
+  limit: limitQuery(100, 50),
+  sortOrder: sortOrderQuery("asc"),
 });
 
 export type CreateFaqInput = z.infer<typeof createFaqSchema>;

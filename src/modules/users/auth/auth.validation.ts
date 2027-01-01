@@ -1,22 +1,31 @@
 import { z } from "zod";
+import { email, fieldError, objectError } from "../../../shared/utils/validation";
 
-export const loginSchema = z.object({
-  email: z.email().trim().toLowerCase(),
-  password: z.string().min(1, "Password is required"),
-});
+export const loginSchema = z.object(
+  {
+    email: email(),
+    password: z.string({ error: fieldError("Password", "text") }).min(1, "Password is required"),
+  },
+  objectError(),
+);
 
 export const passwordRule = z
-  .string()
-  .min(8, "Password must be at least 8 characters")
+  .string({ error: fieldError("Password", "text") })
+  .min(8, { error: "Password must be at least 8 characters", abort: true })
   .max(72, "Password must be at most 72 characters") // bcrypt only reads 72 bytes
   .regex(/[A-Za-z]/, "Password must contain a letter")
   .regex(/[0-9]/, "Password must contain a number");
 
 export const changePasswordSchema = z
-  .object({
-    currentPassword: z.string().min(1, "Current password is required"),
-    newPassword: passwordRule,
-  })
+  .object(
+    {
+      currentPassword: z
+        .string({ error: fieldError("Current password", "text") })
+        .min(1, "Current password is required"),
+      newPassword: passwordRule,
+    },
+    objectError(),
+  )
   .refine((d) => d.currentPassword !== d.newPassword, {
     path: ["newPassword"],
     message: "New password must be different from the current one",

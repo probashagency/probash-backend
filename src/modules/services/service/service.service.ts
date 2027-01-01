@@ -56,7 +56,9 @@ export const serviceService = {
     return this.getById(id, true);
   },
 
-  async upsertDetails(id: string, { seo, ...details }: UpsertServiceDetailsInput) {
+  async upsertDetails(id: string, { seo, ...input }: UpsertServiceDetailsInput) {
+    // PUT replaces the page, so a section left out is cleared instead of keeping its old value.
+    const details = { ...input, comparison: input.comparison ?? null };
     await db.transaction(async (tx) => {
       if (!(await serviceRepository.findById(id, tx))) throw AppError.notFound("Service");
       const existing = await serviceRepository.findDetails(id, tx);

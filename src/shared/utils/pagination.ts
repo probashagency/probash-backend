@@ -1,11 +1,16 @@
 import { z } from "zod";
+import { integer, longText } from "./validation";
+
+export const limitQuery = (max = 100, defaultLimit = 10) => integer("limit", { min: 1, max }).default(defaultLimit);
+export const sortOrderQuery = (defaultOrder: "asc" | "desc" = "desc") =>
+  z.enum(["asc", "desc"], { error: "sortOrder must be asc or desc" }).default(defaultOrder);
 
 /** ?page=1&limit=10&search=foo&sortOrder=desc */
 export const paginationQuerySchema = z.object({
-  page: z.coerce.number().int().min(1).default(1),
-  limit: z.coerce.number().int().min(1).max(100).default(10),
-  search: z.string().trim().min(1).optional(),
-  sortOrder: z.enum(["asc", "desc"]).default("desc"),
+  page: integer("page", { min: 1 }).default(1),
+  limit: limitQuery(),
+  search: longText("search").optional(),
+  sortOrder: sortOrderQuery(),
 });
 
 export type PaginationQuery = z.infer<typeof paginationQuerySchema>;

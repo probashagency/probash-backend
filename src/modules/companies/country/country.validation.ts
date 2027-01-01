@@ -1,17 +1,15 @@
 import { z } from "zod";
-import { paginationQuerySchema } from "../../../shared/utils/pagination";
-import { atLeastOne, shortText } from "../../../shared/utils/validation";
+import { limitQuery, paginationQuerySchema, sortOrderQuery } from "../../../shared/utils/pagination";
+import { objectError, shortText, updateSchemaOf } from "../../../shared/utils/validation";
 
-export const createCountrySchema = z.object({
-  name: shortText,
-});
+export const createCountrySchema = z.object({ name: shortText("Name") }, objectError());
 
-export const updateCountrySchema = atLeastOne(createCountrySchema.partial());
+export const updateCountrySchema = updateSchemaOf(createCountrySchema);
 
 export const listCountryQuerySchema = paginationQuerySchema.extend({
   // countries are a short lookup list, so allow fetching them all at once
-  limit: z.coerce.number().int().min(1).max(300).default(300),
-  sortOrder: z.enum(["asc", "desc"]).default("asc"),
+  limit: limitQuery(300, 300),
+  sortOrder: sortOrderQuery("asc"),
 });
 
 export type CreateCountryInput = z.infer<typeof createCountrySchema>;

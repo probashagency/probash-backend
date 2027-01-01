@@ -1,19 +1,30 @@
 import { z } from "zod";
 import { paginationQuerySchema } from "../../../shared/utils/pagination";
-import { atLeastOne, shortText, url } from "../../../shared/utils/validation";
+import {
+  intId,
+  list,
+  objectError,
+  shortText,
+  updateSchemaOf,
+  url,
+  uuid,
+} from "../../../shared/utils/validation";
 
-export const createProductSchema = z.object({
-  name: shortText,
-  thumbnail: url.min(1),
-  portfolioId: z.coerce.number().int().positive().nullish(),
-  /** Replaces the product's company links when sent. */
-  companyIds: z.array(z.uuid()).optional(),
-});
+export const createProductSchema = z.object(
+  {
+    name: shortText("Name"),
+    thumbnail: url("Thumbnail"),
+    portfolioId: intId("Portfolio").nullish(),
+    /** Replaces the product's company links when sent. */
+    companyIds: list("Companies", uuid("Company")).optional(),
+  },
+  objectError(),
+);
 
-export const updateProductSchema = atLeastOne(createProductSchema.partial());
+export const updateProductSchema = updateSchemaOf(createProductSchema);
 
 export const listProductQuerySchema = paginationQuerySchema.extend({
-  portfolioId: z.coerce.number().int().positive().optional(),
+  portfolioId: intId("portfolioId").optional(),
 });
 
 export type CreateProductInput = z.infer<typeof createProductSchema>;

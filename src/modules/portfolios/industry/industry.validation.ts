@@ -1,13 +1,16 @@
 import { z } from "zod";
 import { paginationQuerySchema } from "../../../shared/utils/pagination";
-import { atLeastOne, shortText, url } from "../../../shared/utils/validation";
+import { objectError, shortText, updateSchemaOf, url } from "../../../shared/utils/validation";
 
-export const createIndustrySchema = z.object({
-  name: shortText,
-  icon: url.min(1),
-});
+export const createIndustrySchema = z.object(
+  {
+    name: shortText("Name"),
+    icon: url("Icon"),
+  },
+  objectError(),
+);
 
-export const updateIndustrySchema = atLeastOne(createIndustrySchema.partial());
+export const updateIndustrySchema = updateSchemaOf(createIndustrySchema);
 
 export const listIndustryQuerySchema = paginationQuerySchema;
 

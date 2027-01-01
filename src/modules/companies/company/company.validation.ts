@@ -1,25 +1,41 @@
 import { z } from "zod";
 import { paginationQuerySchema } from "../../../shared/utils/pagination";
-import { atLeastOne, booleanQuery, phoneNumber, shortText, url } from "../../../shared/utils/validation";
+import {
+  booleanQuery,
+  email,
+  intId,
+  isActive,
+  list,
+  objectError,
+  optionalLongText,
+  phoneNumber,
+  shortText,
+  updateSchemaOf,
+  url,
+  uuid,
+} from "../../../shared/utils/validation";
 
-export const createCompanySchema = z.object({
-  name: shortText,
-  description: z.string().trim().nullish(),
-  isActive: z.boolean().optional(),
-  phone: phoneNumber.nullish(),
-  country: z.coerce.number().int().positive(),
-  email: z.email().trim().toLowerCase().max(255).nullish(),
-  whatsapp: phoneNumber.nullish(),
-  logo: url.min(1),
-  /** Replaces the company's client links when sent. */
-  clientIds: z.array(z.uuid()).optional(),
-});
+export const createCompanySchema = z.object(
+  {
+    name: shortText("Name"),
+    description: optionalLongText("Description"),
+    isActive,
+    phone: phoneNumber().nullish(),
+    country: intId("Country"),
+    email: email().nullish(),
+    whatsapp: phoneNumber("WhatsApp number").nullish(),
+    logo: url("Logo"),
+    /** Replaces the company's client links when sent. */
+    clientIds: list("Clients", uuid("Client")).optional(),
+  },
+  objectError(),
+);
 
-export const updateCompanySchema = atLeastOne(createCompanySchema.partial());
+export const updateCompanySchema = updateSchemaOf(createCompanySchema);
 
 export const listCompanyQuerySchema = paginationQuerySchema.extend({
-  country: z.coerce.number().int().positive().optional(),
-  isActive: booleanQuery.optional(),
+  country: intId("country").optional(),
+  isActive: booleanQuery("isActive").optional(),
 });
 
 export type CreateCompanyInput = z.infer<typeof createCompanySchema>;

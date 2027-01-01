@@ -1,17 +1,27 @@
 import { z } from "zod";
 import { paginationQuerySchema } from "../../../shared/utils/pagination";
-import { atLeastOne, booleanQuery, shortText } from "../../../shared/utils/validation";
+import {
+  booleanQuery,
+  isActive,
+  objectError,
+  optionalLongText,
+  shortText,
+  updateSchemaOf,
+} from "../../../shared/utils/validation";
 
-export const createCategorySchema = z.object({
-  name: shortText,
-  label: z.string().trim().nullish(),
-  isActive: z.boolean().optional(),
-});
+export const createCategorySchema = z.object(
+  {
+    name: shortText("Name"),
+    label: optionalLongText("Label"),
+    isActive,
+  },
+  objectError(),
+);
 
-export const updateCategorySchema = atLeastOne(createCategorySchema.partial());
+export const updateCategorySchema = updateSchemaOf(createCategorySchema);
 
 export const listCategoryQuerySchema = paginationQuerySchema.extend({
-  isActive: booleanQuery.optional(),
+  isActive: booleanQuery("isActive").optional(),
 });
 
 export type CreateCategoryInput = z.infer<typeof createCategorySchema>;

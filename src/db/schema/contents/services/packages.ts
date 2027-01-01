@@ -1,7 +1,9 @@
 import { bigint, integer, jsonb, pgTable, serial, uuid, varchar } from "drizzle-orm/pg-core";
 import { services } from "./services";
-import { timestamps, type JsonValue } from "../../utils";
-import { companies } from "../../companies";
+import { timestamps } from "../../utils";
+
+/** One row of a package's details or add-ons. */
+export type LabelValue = { label: string; value: string };
 
 export const packages = pgTable("packages", {
   packageId: serial("package_id").primaryKey(),
@@ -19,8 +21,8 @@ export const packages = pgTable("packages", {
   revision: integer("revision"),
   bugSupport: varchar("bug_support", { length: 255 }),
   suitableFor: varchar("suitable_for", { length: 255 }).array(),
-  projectDetails: jsonb("project_details").$type<JsonValue>(),
-  additionalAddOns: jsonb("additional_add_ons").$type<JsonValue>(),
+  projectDetails: jsonb("project_details").$type<LabelValue[]>(),
+  additionalAddOns: jsonb("additional_add_ons").$type<LabelValue[]>(),
   sample: varchar("sample", { length: 255 }).notNull(),
   ...timestamps,
 });
