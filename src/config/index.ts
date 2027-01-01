@@ -1,17 +1,47 @@
 import dotenv from "dotenv";
 import path from "path";
-dotenv.config({
-  path: path.join(process.cwd(), ".env"),
+import { z } from "zod";
+
+dotenv.config({ path: path.join(process.cwd(), ".env"), quiet: true });
+
+const envSchema = z.object({
+  PORT: z.coerce.number().int().positive().default(5000),
+  // accepts "dev" / "prod" as well
+  NODE_ENV: z
+    .string()
+    .default("development")
+    .transform((v) => (v.startsWith("prod") ? "production" : v === "test" ? "test" : "development")),
+  DATABASE_URL: z.url(),
+  FRONTENDS: z.string().default("http://localhost:3000"),
+  JWT_SECRET: z.string().min(16, "JWT_SECRET must be at least 16 characters"),
+  JWT_REFRESH_SECRET: z.string().min(16, "JWT_REFRESH_SECRET must be at least 16 characters"),
+  JWT_EXPIRES_IN: z.string().default("15m"),
+  JWT_REFRESH_EXPIRES_IN: z.string().default("7d"),
+  BCRYPT_SALT_ROUNDS: z.coerce.number().int().min(8).max(15).default(10),
 });
 
+const parsed = envSchema.safeParse(process.env);
+
+if (!parsed.success) {
+  console.error("Invalid environment variables:");
+  console.error(z.prettifyError(parsed.error));
+  process.exit(1);
+}
+
+const env = parsed.data;
+
 const config = {
-  port: process.env.PORT,
-  node_env: process.env.NODE_ENV as string,
-  connection_string: process.env.DATABASE_URL as string,
-  auth_secret: process.env.JWT_SECRET as string,
-  auth_refresh_secret: process.env.JWT_REFRESH_SECRET as string,
-  jwt_expires_in: process.env.JWT_EXPIRES_IN,
-  origins: process.env.FRONTENDS?.split(",")
+  port: env.PORT,
+  isProduction: env.NODE_ENV === "production",
+  databaseUrl: env.DATABASE_URL,
+  origins: env.FRONTENDS.split(",").map((o) => o.trim()).filter(Boolean),
+  jwt: {
+    accessSecret: env.JWT_SECRET,
+    refreshSecret: env.JWT_REFRESH_SECRET,
+    accessExpiresIn: env.JWT_EXPIRES_IN,
+    refreshExpiresIn: env.JWT_REFRESH_EXPIRES_IN,
+  },
+  bcryptSaltRounds: env.BCRYPT_SALT_ROUNDS,
 };
 
 export default config;

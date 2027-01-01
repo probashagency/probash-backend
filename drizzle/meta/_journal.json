@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1797596708349,
+      "tag": "0000_redundant_microchip",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798810550550,
+      "tag": "0001_sync_schema",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798811234471,
+      "tag": "0002_lazy_machine_man",
+      "breakpoints": true
+    }
+  ]
+}
